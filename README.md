@@ -231,3 +231,9 @@ Created by [Christian Glessner](https://www.linkedin.com/in/christian-glessner/)
 ## License
 
 MIT
+
+## Continuous compatibility
+
+[Protocol compatibility](https://github.com/ltwlf/json-atom-format/actions/workflows/conformance.yml) runs every JSON case in this repository through both json-diff-ts and json-atom-py. It validates and applies each delta, verifies undo at level 2, then exchanges 205 generated pairs in both directions. Pull requests use pinned implementations from `.github/weekly/prepare.sh`. Main, daily and manual runs use the current default branches and log their commit IDs. No changes are pushed to either implementation.
+
+The optional [weekly maintainer](https://github.com/ltwlf/json-atom-format/actions/workflows/weekly-maintainer.lock.yml) can propose one new reversible fixture from the reviewed list in `.github/weekly/profile.json` per UTC calendar week. A manual dispatch previews selection only. An open Actions proposal pauses selection. Turn it off by setting `WEEKLY_MAINTAINER=false`. A proposed commit must add exactly the selected JSON file and pass both pinned implementations before a draft is requested. Reviewers decide whether the example matches the specification. Refresh the finite list and implementation pins through reviewed PRs.
