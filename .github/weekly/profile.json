@@ -1,0 +1,10 @@
+{
+  "repo": "ltwlf/json-atom-format",
+  "branch": "main",
+  "features": {
+    "unicode-replace": "Replace a Unicode string including a combining character with a distinct string. Preserve exact code points on undo.",
+    "null-to-object": "Replace an explicit null property with an object containing false and zero. Restore null on undo.",
+    "array-empty": "Remove the only element from an array and restore it on undo.",
+    "copy-nested": "Copy a nested property into a new sibling property and undo it without modifying the source."
+  }
+}
