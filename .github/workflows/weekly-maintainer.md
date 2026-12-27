@@ -42,6 +42,8 @@ jobs:
         run: python3 -I .github/weekly/choose.py
         env:
           GH_TOKEN: ${{ github.token }}
+          CREDIT_STATUS: ${{ needs.activation.outputs.daily_ai_credits_guardrail_status }}
+          CREDIT_EXCEEDED: ${{ needs.activation.outputs.daily_ai_credits_exceeded }}
           ENABLED: ${{ vars.WEEKLY_MAINTAINER }}
       - name: Confirm unused weekly budget
         if: >-

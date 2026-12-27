@@ -119,6 +119,13 @@ def assignment(conf, seen):
     )
 
 
+def credit_available():
+    return (
+        os.environ.get("CREDIT_STATUS") == "under_budget"
+        and os.environ.get("CREDIT_EXCEEDED") == "false"
+    )
+
+
 def main():
     conf = json.loads(Path(__file__).with_name("profile.json").read_text())
     repo = os.environ["GITHUB_REPOSITORY"]
@@ -133,6 +140,7 @@ def main():
         os.environ.get("ENABLED") == "true"
         and os.environ["GITHUB_EVENT_NAME"] == "schedule"
         and os.environ["GITHUB_RUN_ATTEMPT"] == "1"
+        and credit_available()
         and bool(task)
     )
     report = f"### Weekly maintenance\n\n{task or 'No eligible assignment'}\n\nAgent enabled for this run: {active}"

@@ -53,6 +53,17 @@ class Selection(unittest.TestCase):
         with patch.object(choose, "api", side_effect=[{"sha": "head"}, []]):
             self.assertEqual(choose.assignment(conf, {}), "feature case-two")
 
+    def test_only_confirmed_credit_enables_reservation(self):
+        for status, exceeded, expected in [
+            ("under_budget", "false", True),
+            ("under_budget", "true", False),
+            ("quota_blocked", "false", False),
+            ("", "", False),
+            ("transient_error", "false", False),
+        ]:
+            with patch.dict(os.environ, CREDIT_STATUS=status, CREDIT_EXCEEDED=exceeded):
+                self.assertEqual(choose.credit_available(), expected)
+
     def test_stale(self):
         with patch.object(choose, "api", return_value={"sha": "other"}):
             self.assertIsNone(choose.assignment(CONF, {}))
