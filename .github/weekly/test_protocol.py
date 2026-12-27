@@ -47,6 +47,12 @@ class Selection(unittest.TestCase):
         ):
             self.assertIsNone(choose.assignment(CONF, choose.attempts(CONF)))
 
+    def test_skip_existing_without_history(self):
+        self.assertTrue(choose.Path("fixtures/basic-replace.json").is_file())
+        conf = dict(CONF, features={"basic-replace": "", "case-two": ""})
+        with patch.object(choose, "api", side_effect=[{"sha": "head"}, []]):
+            self.assertEqual(choose.assignment(conf, {}), "feature case-two")
+
     def test_stale(self):
         with patch.object(choose, "api", return_value={"sha": "other"}):
             self.assertIsNone(choose.assignment(CONF, {}))

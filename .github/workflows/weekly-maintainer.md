@@ -37,8 +37,6 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
-          sparse-checkout: /.github/weekly/
-          sparse-checkout-cone-mode: false
       - run: python3 -B -m unittest discover -s .github/weekly
       - id: pick
         run: python3 -I .github/weekly/choose.py
