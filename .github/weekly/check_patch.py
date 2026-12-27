@@ -9,10 +9,11 @@ import tempfile
 from pathlib import Path
 
 
+GIT = ["git", "--no-replace-objects", "-c", "core.fsmonitor=false"]
+
+
 def git(*args):
-    return subprocess.check_output(
-        ["git", "-c", "core.fsmonitor=false", *args], timeout=45
-    )
+    return subprocess.check_output([*GIT, *args], timeout=45)
 
 
 def unique(pairs):
@@ -117,9 +118,7 @@ def bind_bundle(root, base, head):
         env = dict(os.environ, GIT_INDEX_FILE=str(Path(folder) / "index"))
 
         def indexed(*args):
-            return subprocess.check_output(
-                ["git", "-c", "core.fsmonitor=false", *args], env=env, timeout=45
-            )
+            return subprocess.check_output([*GIT, *args], env=env, timeout=45)
 
         indexed("read-tree", base)
         indexed("apply", "--cached", "--whitespace=nowarn", "--", str(patches[0]))
